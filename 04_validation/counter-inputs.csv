@@ -1,0 +1,17 @@
+frame,inputs
+120,+guard
+123,-guard +right
+131,+jab -jab
+138,-right +hook -hook
+235,+guard
+238,-guard +right
+246,+jab -jab
+253,-right +hook -hook
+383,+guard
+386,-guard +right
+394,+jab -jab
+401,-right +hook -hook
+495,+guard
+498,-guard +right
+506,+jab -jab
+513,-right +hook -hook

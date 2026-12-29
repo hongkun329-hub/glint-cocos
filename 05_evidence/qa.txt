@@ -1,0 +1,17 @@
+G01 opening, focus release, and pause ok
+G02 approach, walls and locked facing ok
+G03 jab onset, reach, one strike and hit-stop ok
+G04 heavy startup and active frames ok
+G05 guard arrives early, on time, late ok
+G06 eight-tick buffer and recovery cancel ok
+G07 same-frame rule and defeat lock ok
+G08 repetition can be countered ok
+G09 four counters, timeout and ties ok
+G10 reproducible mixed controls ok
+G11 whiff recovery, buffer expiry and frozen input ok
+G12 precise heavy range and active interval ok
+G13 defense, pause and no buffered hits across a reset ok
+G14 documented frame log, standard spawn, no state edits ok
+G15 rival normal cover, read pursuit, read expiry and immediate punish ok
+G16 guard chip can finish a round and a new round is independent ok
+{"tested":16,"fuzz":256912,"ok":true}

@@ -1,0 +1,7 @@
+02_starter 1366 768 preview movement + jab, no combat
+02_starter 390 844 preview movement + jab, no combat
+02_starter 844 390 preview movement + jab, no combat
+03_reference 1366 768 live movement + jab
+03_reference 390 844 live movement + jab
+03_reference 844 390 live movement + jab
+PASS isolated, offline, real time

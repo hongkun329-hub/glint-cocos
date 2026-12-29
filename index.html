@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>雾港拳台 · 开发题与验收</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#17112b;--paper:#fff2d6;--line:#54435d;--sun:#ffc947;--cold:#61e4da}
+body{margin:0;background:radial-gradient(90% 55% at 20% -10%,#502445,transparent),var(--bg);color:var(--paper);font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+main{width:min(1240px,94%);margin:auto;padding:22px 0 36px}
+header,footer,.actions,.media,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{padding-bottom:14px;border-bottom:2px solid var(--paper)}
+mark{display:inline-block;background:var(--sun);color:var(--bg);padding:2px 14px;font:italic 1000 22px/1.25 system-ui;letter-spacing:.22em;transform:skewX(-8deg)}
+code,.mono{font-family:Consolas,monospace}
+.eyebrow{color:var(--cold);font-weight:bold;letter-spacing:.16em;font-size:14px}
+article{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);gap:3.3%;align-items:center;margin:clamp(24px,5vh,60px) 0}
+figure{margin:0}
+figure a{display:block;box-shadow:7px 8px #0d0921}
+img{width:100%;height:auto;display:block;border:1px solid #a76a62}
+figcaption{color:#dfc3bd;font-size:13px;margin-top:16px;letter-spacing:.04em}
+h1{font-size:clamp(54px,5vw,84px);font-weight:950;letter-spacing:.03em;margin:10px 0;line-height:1.2;transform:skewX(-7deg);text-shadow:4px 4px #bc443e}
+p{margin:1em 0}
+a{color:var(--paper);text-underline-offset:5px;text-decoration-color:#817182}
+a:hover,summary:hover{color:var(--sun)}
+:focus-visible{outline:3px solid var(--cold);outline-offset:5px}
+.actions{justify-content:flex-start;margin-top:24px}
+.actions a{padding:.68em 1.24em;font-weight:800;border:2px solid var(--sun);text-decoration:none}
+.actions a:first-child{background:var(--sun);color:var(--bg)}
+.actions a:hover{background:var(--cold);border-color:var(--cold);color:var(--bg)}
+.under{font-size:14px;color:#e8cbc5}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-size:18px;font-weight:750}
+details p{max-width:60em;margin:.7em 0}
+nav{justify-content:flex-start;gap:12px 26px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#100c20;color:var(--cold);font-size:15px;padding:14px 20px;border-left:3px solid var(--cold)}
+footer{border-top:1px solid var(--line);padding-top:12px;color:#dfc3bd;font-size:13px}
+@media(max-width:880px){article{grid-template-columns:1fr;gap:18px}main{width:91%}h1{font-size:51px}.actions a{padding:.66em 1em}.actions{margin:16px 0}header{font-size:13px}figcaption{margin-top:10px}}
+@media(max-width:360px){.actions{display:grid}.actions a{text-align:center}h1{font-size:44px}}
+</style>
+</head>
+<body><main>
+<header><mark>GLINT</mark><span>横版格斗开发题　/　中等　·　Cocos2d-JS 3.12</span></header>
+<article>
+<figure>
+<a href="03_reference/index.html"><img src="05_evidence/screens/impact-1366.png" width="1366" height="768" alt="试玩参考成品。黄昏港口擂台上，野兔阿澜以重拳打出连击。"></a>
+<figcaption>实机画面　·　蓝角在第 152 输入帧命中第二拳，赤角体力降至 75。</figcaption>
+</figure>
+<section>
+<div class="eyebrow">黄昏主赛　/　集装箱港</div>
+<h1>雾港拳台</h1>
+<p>给阿澜 45 秒，读准老砾的抬手，挡住一拳，贴近还击。出招太规律，老砾也会看穿你的下一拳。</p>
+<p class="under">A / D 移动　J 轻拳　K 重拳　L 格挡<br>空格开战或暂停　H 拳谱　F 简效　R 重开</p>
+<div class="actions"><a href="03_reference/index.html">试玩参考成品 ↗</a><a href="02_starter/index.html">打开起始工程</a></div>
+<p class="under">起始工程用于试按键与补全规则。两个入口均可断网运行。</p>
+</section></article>
+<details open><summary>分发题目</summary>
+<p>只向作答者提供 <b>01_brief</b> 和 <b>02_starter</b>。参考成品、回放与评分材料由评测方保留。</p>
+<nav><a href="01_brief/brief.md">原始题面</a><a href="01_brief/rules.md">逐帧规则</a><a href="01_brief/interface.md">工程约定</a><a href="README.md">复现说明</a></nav>
+</details>
+<details><summary>验收成品与查看回放</summary>
+<p>在解压后的 GLINT 目录中使用 Node.js 22 依次运行。第一条核验包内文件，第二条检查 16 组行为，第三条输出含 527 帧的操作日志。</p>
+<pre>node verify.cjs
+node 04_validation/qa.cjs
+node 04_validation/replay.cjs</pre>
+<nav><a href="04_validation/playtest.md">试玩与百分制评分表</a><a href="04_validation/counter-inputs.csv">按键表</a><a href="05_evidence/counter.csv">逐帧记录</a><a href="05_evidence/review.md">开发与复核</a></nav>
+</details>
+<details><summary>对照实机画面</summary>
+<nav><a href="05_evidence/screens/ready-1366.png">初始擂台</a><a href="05_evidence/screens/parry-390-lite.png">完美格挡</a><a href="05_evidence/screens/impact-1366.png">轻重连击</a><a href="05_evidence/screens/won-844.png">蓝角击倒获胜</a><a href="05_evidence/screens/lost-1366.png">蓝角被击倒</a><a href="05_evidence/screens/timeout-390-lite.png">时间耗尽</a></nav>
+</details>
+<footer><span>GLINT　/　离线版 1.0</span><nav><a href="SOURCES.md">来源与授权</a><a href="SHA256SUMS.txt">文件校验清单</a></nav></footer>
+</main></body>
+</html>

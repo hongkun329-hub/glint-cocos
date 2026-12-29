@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1A1240">
+<title>雾港拳台 GLINT · 起始工程</title>
+<link rel="stylesheet" href="ring.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="masthead">
+    <h1 class="title"><span class="title-cn">雾港拳台</span><span class="title-en">GLINT</span></h1>
+    <p class="tagline">起始工程 · 输入预览</p>
+    <div id="meta" role="group" aria-label="对局控制">
+      <button type="button" class="btn" id="go" data-key="空格">开战</button>
+      <button type="button" class="btn" id="reset">重开</button>
+      <button type="button" class="btn" id="fx" aria-pressed="false">简效</button>
+      <button type="button" class="btn" id="help" aria-haspopup="dialog" aria-controls="guide">招式表</button>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="对战状态">
+    <div class="corner corner-p">
+      <div class="plate">
+        <span class="who">阿澜</span>
+        <span class="kind">青蓝野兔</span>
+        <span class="num" id="numP">100</span>
+      </div>
+      <div class="hp"><div class="fill" id="hpP"></div></div>
+    </div>
+    <div class="clock"><span id="timeLeft">45</span></div>
+    <div class="corner corner-e">
+      <div class="plate">
+        <span class="num" id="numE">100</span>
+        <span class="kind">赤红牛</span>
+        <span class="who">老砾</span>
+      </div>
+      <div class="hp"><div class="fill" id="hpE"></div></div>
+    </div>
+  </section>
+
+  <div id="arenaWrap">
+    <main id="arena">
+      <canvas id="ring" aria-label="雾港拳台，左侧阿澜对阵右侧老砾" tabindex="0" width="1280" height="560"></canvas>
+    </main>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <div id="pad">
+    <div class="cluster cluster-move">
+      <button type="button" class="btn" id="left" data-key="A">左移</button>
+      <button type="button" class="btn" id="right" data-key="D">右移</button>
+    </div>
+    <div class="cluster cluster-strike">
+      <button type="button" class="btn" id="guard" data-key="L">格挡</button>
+      <button type="button" class="btn" id="jab" data-key="J">轻拳</button>
+      <button type="button" class="btn" id="hook" data-key="K">重拳</button>
+    </div>
+  </div>
+
+</div>
+<dialog id="guide" aria-labelledby="moves">
+<h2 id="moves">雾港拳谱</h2>
+<p>当前是起始工程，战斗核心留空。以下是需要实现的目标。你是左侧的阿澜。45 秒内击倒老砾，时间用完则比较剩余体力。</p>
+<ul>
+<li><strong>A / D　移动</strong>　贴近后出拳，走出拳距即可躲避。</li>
+<li><strong>J　轻拳</strong>　伤害 9。命中后迅速接 K，可追加 16 点伤害。</li>
+<li><strong>K　重拳</strong>　起手较慢，单发伤害 18，打退对手。</li>
+<li><strong>L　格挡</strong>　按住可减伤。在命中当帧或之前 5 个行动帧开始防守可完美格挡，立即近身反击。</li>
+</ul>
+<p>观察老砾头顶的出拳预告。连续重复同一种攻击会被识破，试试换招或拉开距离。</p>
+<p>空格开战或暂停。R 重开，F 切换简效，H 显示招式表。触屏可双指配合。关闭拳谱后点继续，重新按住方向或格挡。</p>
+<p id="record" aria-label="本局记录"></p>
+<button type="button" class="btn" id="dismiss">返回拳台</button>
+</dialog>
+<script src="vendor/cocos.js"></script>
+<script src="bout.js"></script>
+<script src="harbor.js"></script>
+</body>
+</html>

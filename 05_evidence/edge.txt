@@ -1,0 +1,23 @@
+Edge 155.0.4283.62
+open 1366 768 []
+first pair [152, 140, 'fight', 100, 75]
+counter 1366 [527, 455, 'won', 100, 0]
+hold 1366 [2796, 2700, 'lost', 20, 100]
+guard boundaries and UI 1366 False PASS
+open 390 844 []
+Portrait top controls, minimum gap 7.69
+first pair [152, 140, 'fight', 100, 75]
+counter 390 [527, 455, 'won', 100, 0]
+hold 390 [2796, 2700, 'lost', 20, 100]
+guard boundaries and UI 390 True PASS
+open 844 390 []
+first pair [152, 140, 'fight', 100, 75]
+counter 844 [527, 455, 'won', 100, 0]
+hold 844 [2796, 2700, 'lost', 20, 100]
+guard boundaries and UI 844 False PASS
+open 1366 768 []
+first pair [152, 140, 'fight', 100, 75]
+counter 1366 [527, 455, 'won', 100, 0]
+hold 1366 [2796, 2700, 'lost', 20, 100]
+guard boundaries and UI 1366 True PASS
+PASS
